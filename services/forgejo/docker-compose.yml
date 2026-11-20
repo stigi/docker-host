@@ -1,13 +1,9 @@
 services:
   forgejo:
-    # STOPGAP eMudhra CA (2026-10-22): drop when upstream ships fixed CA store.
-    # Was the floating `codeberg.org/forgejo/forgejo:16` (running 16.0.5, built
-    # 2026-09-17). Dockerfile.cafix = 16.0.6 pinned by digest + Alpine
-    # ca-certificates 20261020-r0. When a 16.x built after 2026-10-20 ships,
-    # replace this block with `image: codeberg.org/forgejo/forgejo:16.0.N@sha256:...`.
-    build: {context: ., dockerfile: Dockerfile.cafix}
-    image: forgejo-forgejo:cafix
-    pull_policy: build
+    # Pinned by tag + digest. 16.x went EOL 2026-10-29; 17.x is supported until
+    # 2027-01-28 (then 18.0). Upstream image has the fixed CA store
+    # (ca-certificates 20261020-r0), so the eMudhra Dockerfile.cafix is gone.
+    image: codeberg.org/forgejo/forgejo:17.0.2@sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c
     restart: unless-stopped
     # Stable hostname. Docker otherwise sets the hostname to the container ID,
     # which changes on every recreate — and GnuPG keys its lock files on the
