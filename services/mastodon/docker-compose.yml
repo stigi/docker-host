@@ -2,7 +2,7 @@
 
 services:
   web:
-    image: ghcr.io/mastodon/mastodon:v4.7.7@sha256:1571ab45ca63a7a8c38df6fa9e1d673698d11c42e77e382e024bc420cf04b907
+    image: ghcr.io/mastodon/mastodon:v5.0.0@sha256:03dd77547446b48e1a1039609885cd370fa161cea148daed68665b2f14c7aecc
     user: 991:1001
     restart: unless-stopped
     env_file: .env
@@ -35,7 +35,7 @@ services:
       flame.url: https://social.ullrich.is
 
   streaming:
-    image: ghcr.io/mastodon/mastodon-streaming:v4.7.7@sha256:ecc60beb029739e17c32bbaffe9d5504791f96c2b272c95d4db6108aa13d1a81
+    image: ghcr.io/mastodon/mastodon-streaming:v5.0.0@sha256:aae5cc3e9022c47dcfab6c3cd98944e4aff65a8d7a4e96d1bffba1e8bb2b44bf
     user: 991:1001
     restart: unless-stopped
     env_file: .env
@@ -60,7 +60,7 @@ services:
       caddy.handle.reverse_proxy: "{{upstreams 4000}}"
 
   sidekiq:
-    image: ghcr.io/mastodon/mastodon:v4.7.7@sha256:1571ab45ca63a7a8c38df6fa9e1d673698d11c42e77e382e024bc420cf04b907
+    image: ghcr.io/mastodon/mastodon:v5.0.0@sha256:03dd77547446b48e1a1039609885cd370fa161cea148daed68665b2f14c7aecc
     user: 991:1001
     restart: unless-stopped
     env_file: .env
